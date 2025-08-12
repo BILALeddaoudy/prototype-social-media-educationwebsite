@@ -1,0 +1,58 @@
+import { motion } from 'motion/react';
+
+interface AuthOptionsProps {
+  onNext: () => void;
+}
+
+export function AuthOptions({ onNext }: AuthOptionsProps) {
+  return (
+    <div className="min-h-screen bg-white flex items-center justify-center px-6">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="w-full max-w-sm"
+      >
+        <div className="text-center mb-12">
+          <h1 className="text-3xl mb-2 text-gray-900">Get Started</h1>
+          <p className="text-gray-600">Choose how you'd like to continue</p>
+        </div>
+
+        <div className="space-y-4">
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={onNext}
+            className="w-full bg-black text-white py-4 rounded-2xl transition-all duration-200 hover:bg-gray-900"
+          >
+            Sign Up
+          </motion.button>
+
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={onNext}
+            className="w-full border-2 border-gray-200 text-gray-900 py-4 rounded-2xl transition-all duration-200 hover:border-gray-300 hover:bg-gray-50"
+          >
+            Log In
+          </motion.button>
+
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={onNext}
+            className="w-full text-gray-600 py-4 rounded-2xl transition-all duration-200 hover:text-gray-900 hover:bg-gray-50"
+          >
+            Continue as Guest
+          </motion.button>
+        </div>
+
+        <div className="text-center mt-8">
+          <p className="text-xs text-gray-500">
+            By continuing, you agree to our Terms of Service and Privacy Policy
+          </p>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
